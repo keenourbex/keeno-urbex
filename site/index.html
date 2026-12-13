@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeno Urbex</title>
+<meta name="description" content="KEENO is an urban exploration group from Sweden. Abandoned houses, bunkers, rooftops and radiotowers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#101112; --bg2:#17191a; --line:#2c2f31; --fg:#e8e6e1; --muted:#9a9a94;
+  --lamp:#e0a23a; --lamp-ink:#14110a;
+  --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --body:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance;letter-spacing:.01em}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:12px}
+.brand{font-family:var(--display);font-weight:900;font-size:1.6rem;text-decoration:none;letter-spacing:.04em}
+.brand span{color:var(--lamp)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-decoration:none;padding:8px 10px;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--lamp);outline:none}
+nav a[aria-current="page"]{border-color:var(--lamp)}
+.social{display:flex;gap:14px}
+.social a{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;color:var(--muted);text-decoration:none}
+.social a:hover,.social a:focus-visible{color:var(--lamp)}
+
+.photo{position:relative;background:repeating-linear-gradient(135deg,#1b1d1e 0 14px,#181a1b 14px 28px);border:1px solid var(--line);overflow:hidden;max-width:100%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding-block:56px}
+.hero h1{font-size:clamp(3.2rem,9vw,7rem);font-weight:900}
+.hero h1 em{font-style:normal;color:var(--lamp)}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:34ch;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--lamp);color:var(--lamp-ink);font-family:var(--mono);font-weight:500;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:14px 22px;border:0;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--fg);outline:none}
+.hero .photo{aspect-ratio:3/4;max-height:620px;width:100%}
+
+section{padding-block:56px;border-top:1px solid var(--line)}
+section h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;margin-bottom:28px}
+
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.post{display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.post .photo{aspect-ratio:4/3;width:100%}
+.post h3{font-size:1.7rem;font-weight:700}
+.post:hover h3,.post:focus-visible h3{color:var(--lamp)}
+.post p{margin:0;color:var(--muted);font-size:.95rem}
+.empty{color:var(--muted)}
+
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about p{margin:0 0 16px;max-width:52ch}
+blockquote{margin:24px 0 0;padding-left:18px;border-left:3px solid var(--lamp);font-family:var(--display);font-size:1.8rem;line-height:1.1;text-transform:uppercase;font-weight:700}
+.about .photo{aspect-ratio:3/4;max-height:560px;width:100%}
+
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.contact p{color:var(--muted);margin:0 0 12px;max-width:36ch}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+label{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+input,textarea{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);padding:12px;width:100%;border-radius:0}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--lamp);outline-offset:1px}
+textarea{min-height:140px;resize:vertical}
+#note{grid-column:1/-1;margin:0;padding:12px;border:1px solid var(--lamp);color:var(--fg)}
+
+.article{max-width:760px;margin:0 auto;padding-block:48px}
+.article h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:900;margin:12px 0 16px}
+.article .body{font-size:1.1rem;margin-top:24px}
+.article .body p{margin:0 0 1em}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:32px}
+.shots .photo{aspect-ratio:3/4}
+.back{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-decoration:none;color:var(--muted)}
+.back:hover,.back:focus-visible{color:var(--lamp)}
+
+footer{border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px}
+footer p{margin:0}
+
+[data-view]{display:none}
+[data-view].on{display:block}
+
+@media (max-width:760px){
+  .hero,.about,.contact{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
+  .hero{padding-block:36px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home">KEENO<span>.</span>URBEX</a>
+    <nav aria-label="Main">
+      <a href="#home" data-nav="home">HOME</a>
+      <a href="#gallery" data-nav="gallery">GALLERY</a>
+      <a href="#about" data-nav="about">ABOUT</a>
+      <a href="#contact" data-nav="contact">CONTACT</a>
+    </nav>
+    <div class="social">
+      <a href="https://www.youtube.com/@KEENOURBEX" target="_blank" rel="noopener">YOUTUBE</a>
+      <a href="https://www.tiktok.com/@keeno_urbex" target="_blank" rel="noopener">TIKTOK</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div data-view="home" class="on">
+    <div class="wrap hero">
+      <div>
+        <h1>Deep bunkers<br>Skyhigh <em>radiotowers</em></h1>
+        <p>Exploring the forgotten structures of society. This is the art of KEENO.</p>
+        <a class="btn" href="#gallery">Explore the gallery</a>
+      </div>
+      <div class="photo" id="hero-photo"></div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <h2>Our latest explorations</h2>
+        <div class="posts" id="latest"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap about" id="about">
+        <div>
+          <h2>What is KEENO?</h2>
+          <p id="about-text">KEENO is an infamous urbex-group that has existed for a couple of years in Sweden. It was created and is currently led by the urbexer "ANGEL". Abandoned houses, bunkers, rooftops &amp; radiotowers...that is what drives us!</p>
+          <blockquote>"Urbex is my art, I will not let society destroy my masterpieces"</blockquote>
+        </div>
+        <div class="photo" id="about-photo"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap contact" id="contact">
+        <div>
+          <h2>Contact us</h2>
+          <p>Interested in our work? Feel free to contact us and we'll discuss!</p>
+        </div>
+        <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact">
+          <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+          <div class="f"><label for="fn">First name *</label><input id="fn" name="first-name" required autocomplete="given-name"></div>
+          <div class="f"><label for="ln">Last name *</label><input id="ln" name="last-name" required autocomplete="family-name"></div>
+          <div class="f full"><label for="em">Email address *</label><input id="em" name="email" type="email" required autocomplete="email"></div>
+          <div class="f full"><label for="msg">Message *</label><textarea id="msg" name="message" required></textarea></div>
+          <div class="f full"><button class="btn" type="submit" style="width:max-content">Submit</button></div>
+          <p id="note" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div data-view="gallery">
+    <div class="wrap" style="padding-block:48px">
+      <h1 style="font-size:clamp(2.6rem,7vw,4.6rem);font-weight:900;margin-bottom:28px">Gallery</h1>
+      <div class="posts" id="all-posts"></div>
+    </div>
+  </div>
+
+  <div data-view="post">
+    <article class="article" id="post"></article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="brand">KEENO<span>.</span>URBEX</p>
+      <p class="mono">Global urban exploration</p>
+    </div>
+    <div>
+      <p class="mono">keenourbex@gmail.com</p>
+      <p class="mono">&copy; 2026 KEENO URBEX. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var posts=[], settings={};
+
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+  function fmtDate(iso){try{return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}catch(e){return '';}}
+  function mins(p){return Math.max(1,Math.ceil((p.words||0)/200))+' min read';}
+  function fill(el,src,alt){
+    el.innerHTML='';
+    if(!src)return;
+    var img=new Image();img.alt=alt||'';img.loading='lazy';
+    img.onerror=function(){img.remove();};
+    img.src=src;el.appendChild(img);
+  }
+
+  function card(p){
+    var a=document.createElement('a');a.className='post';a.href='#post/'+encodeURIComponent(p.slug);
+    a.innerHTML='<div class="photo"></div><span class="mono">'+esc(fmtDate(p.date))+' · '+mins(p)+'</span><h3>'+esc(p.title)+'</h3>'+(p.summary?'<p>'+esc(p.summary)+'</p>':'');
+    fill(a.querySelector('.photo'),p.cover||p.photos[0],p.title);
+    return a;
+  }
+
+  function renderLists(){
+    var latest=document.getElementById('latest'),all=document.getElementById('all-posts');
+    latest.innerHTML='';all.innerHTML='';
+    if(!posts.length){
+      latest.innerHTML=all.innerHTML='<p class="empty">No explorations posted yet.</p>';return;
+    }
+    posts.slice(0,3).forEach(function(p){latest.appendChild(card(p));});
+    posts.forEach(function(p){all.appendChild(card(p));});
+  }
+
+  function renderPost(slug){
+    var p=posts.filter(function(x){return x.slug===slug;})[0],el=document.getElementById('post');
+    if(!p){el.innerHTML='<a class="back" href="#gallery">&larr; GALLERY</a><h1>Not found</h1><p class="empty">That post does not exist.</p>';return;}
+    el.innerHTML='<a class="back" href="#gallery">&larr; GALLERY</a><h1>'+esc(p.title)+'</h1><p class="mono">keenourbex · '+esc(fmtDate(p.date))+' · '+mins(p)+'</p><div class="body">'+p.html+'</div><div class="shots"></div>';
+    var shots=el.querySelector('.shots');
+    p.photos.forEach(function(src,i){
+      var d=document.createElement('div');d.className='photo';fill(d,src,p.title+' photo '+(i+1));shots.appendChild(d);
+    });
+    document.title=p.title+' | Keeno Urbex';
+  }
+
+  function applySettings(){
+    fill(document.getElementById('hero-photo'),settings.hero_image,'');
+    fill(document.getElementById('about-photo'),settings.about_image,'');
+    if(settings.about_text){
+      var t=document.getElementById('about-text');
+      t.textContent=settings.about_text;
+    }
+  }
+
+  var views=[].slice.call(document.querySelectorAll('[data-view]'));
+  var navs=[].slice.call(document.querySelectorAll('[data-nav]'));
+  function route(){
+    var h=(location.hash||'#home').slice(1)||'home',name='home',anchor=null;
+    if(h==='about'||h==='contact'){anchor=h;}
+    else if(h==='gallery'){name='gallery';}
+    else if(h.indexOf('post/')===0){name='post';renderPost(decodeURIComponent(h.slice(5)));}
+    if(name!=='post')document.title='Keeno Urbex';
+    views.forEach(function(v){v.classList.toggle('on',v.dataset.view===name);});
+    navs.forEach(function(a){
+      var on=a.dataset.nav===h||(a.dataset.nav==='gallery'&&name==='post');
+      if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    if(anchor){var el=document.getElementById(anchor);if(el)el.scrollIntoView();}
+    else window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+
+  function load(url){return fetch(url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(url);return r.json();});}
+  Promise.all([
+    load('/posts.json').catch(function(){return [];}),
+    load('/settings.json').catch(function(){return {};})
+  ]).then(function(res){
+    posts=res[0];settings=res[1];
+    applySettings();renderLists();route();
+  });
+  route();
+
+  var form=document.getElementById('contact-form'),note=document.getElementById('note');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var body=new URLSearchParams(new FormData(form)).toString();
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+      .then(function(r){
+        if(!r.ok)throw new Error('failed');
+        form.reset();note.textContent='Thanks, your message was sent.';note.hidden=false;
+      })
+      .catch(function(){
+        note.textContent='Something went wrong. Please email keenourbex@gmail.com instead.';note.hidden=false;
+      });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# Admin settings. Change the repo line to YOUR GitHub username/repository name.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/keeno-urbex
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+media_folder: site/uploads
+public_folder: /uploads
+publish_mode: simple
+site_url: https://YOUR-SITE-NAME.netlify.app
+display_url: https://YOUR-SITE-NAME.netlify.app
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: content/posts
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime }
+      - { label: Cover photo, name: cover, widget: image, required: false }
+      - { label: Short summary (shown in the gallery), name: summary, widget: text, required: false }
+      - label: Photos
+        name: photos
+        widget: list
+        required: false
+        field: { label: Photo, name: image, widget: image }
+      - { label: Text, name: body, widget: markdown }
+
+  - name: settings
+    label: Site settings
+    files:
+      - label: Home page
+        name: home
+        file: content/settings.json
+        fields:
+          - { label: Hero photo, name: hero_image, widget: image, required: false }
+          - { label: About photo, name: about_image, widget: image, required: false }
+          - { label: About text, name: about_text, widget: text }
