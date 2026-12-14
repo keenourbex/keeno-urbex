@@ -1,7 +1,7 @@
 # Admin settings. Change the repo line to YOUR GitHub username/repository name.
 backend:
   name: github
-  repo: angel77/keeno-urbex
+  repo: keeno-urbex/keeno-urbex
   branch: main
   base_url: https://api.netlify.com
   auth_endpoint: auth
@@ -9,8 +9,8 @@ backend:
 media_folder: site/uploads
 public_folder: /uploads
 publish_mode: simple
-site_url: https://angel77.netlify.app
-display_url: https://angel77.netlify.app
+site_url: https://keeno-urbex.netlify.app
+display_url: https://keeno-urbex.netlify.app
 
 collections:
   - name: posts
