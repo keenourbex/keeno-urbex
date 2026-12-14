@@ -55,3 +55,4 @@ and enter keenourbex@gmail.com. Messages are also stored under **Forms**.
 
 Under **Domain management** on Netlify you can buy or connect a domain such as keenourbex.com (roughly 10 to 15 USD a year).
 redeploy
+k
