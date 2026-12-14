@@ -1,7 +1,7 @@
 # Admin settings. Change the repo line to YOUR GitHub username/repository name.
 backend:
   name: github
-  repo: keeno-urbex/keeno-urbex
+  repo: keenourbex/keeno-urbex
   branch: main
   base_url: https://api.netlify.com
   auth_endpoint: auth
