@@ -9,8 +9,8 @@ backend:
 media_folder: site/uploads
 public_folder: /uploads
 publish_mode: simple
-site_url: https://YOUR-SITE-NAME.netlify.app
-display_url: https://YOUR-SITE-NAME.netlify.app
+site_url: https://angel77.netlify.app
+display_url: https://angel77.netlify.app
 
 collections:
   - name: posts
