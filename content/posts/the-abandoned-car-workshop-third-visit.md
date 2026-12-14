@@ -2,7 +2,7 @@
 title: THE ABANDONED CAR WORKSHOP (THIRD VISIT)
 date: 2026-03-07T16:02:00.000+01:00
 cover: /uploads/img_6322.jpg
-summary: I don't even know it this is just a car workshop, it's like they merged
+summary: I don't even know if this is just a car workshop, it's like they merged
   a incinerator, workshop and construction site into one.
 photos:
   - /uploads/img_6322.jpg
