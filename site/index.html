@@ -45,6 +45,9 @@ nav a[aria-current="page"]{border-color:var(--lamp)}
 .btn{display:inline-block;background:var(--lamp);color:var(--lamp-ink);font-family:var(--mono);font-weight:500;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:14px 22px;border:0;cursor:pointer}
 .btn:hover,.btn:focus-visible{background:var(--fg);outline:none}
 .hero .photo{aspect-ratio:3/4;max-height:620px;width:100%}
+.photo.has-img{background:var(--bg)}
+#hero-photo.has-img{border:0}
+#hero-photo.has-img img{object-fit:contain}
 
 section{padding-block:56px;border-top:1px solid var(--line)}
 section h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;margin-bottom:28px}
@@ -200,6 +203,7 @@ footer p{margin:0}
     if(!src)return;
     var img=new Image();img.alt=alt||'';img.loading='lazy';
     img.onerror=function(){img.remove();};
+    img.onload=function(){el.classList.add('has-img');};
     img.src=src;el.appendChild(img);
   }
 
