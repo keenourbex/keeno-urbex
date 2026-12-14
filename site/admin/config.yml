@@ -3,14 +3,14 @@ backend:
   name: github
   repo: keenourbex/keeno-urbex
   branch: main
-  base_url: https://keeno-urbex.pages.dev
+  base_url: https://keeno-urbex.keenourbex.workers.dev
   auth_endpoint: api/auth
 
 media_folder: site/uploads
 public_folder: /uploads
 publish_mode: simple
-site_url: https://keeno-urbex.pages.dev
-display_url: https://keeno-urbex.pages.dev
+site_url: https://keeno-urbex.keenourbex.workers.dev
+display_url: https://keeno-urbex.keenourbex.workers.dev
 
 collections:
   - name: posts
