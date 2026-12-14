@@ -152,9 +152,8 @@ footer p{margin:0}
           <h2>Contact us</h2>
           <p>Interested in our work? Feel free to contact us and we'll discuss!</p>
         </div>
-        <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="contact">
-          <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+        <form id="contact-form" method="POST" novalidate>
+          <p hidden aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
           <div class="f"><label for="fn">First name *</label><input id="fn" name="first-name" required autocomplete="given-name"></div>
           <div class="f"><label for="ln">Last name *</label><input id="ln" name="last-name" required autocomplete="family-name"></div>
           <div class="f full"><label for="em">Email address *</label><input id="em" name="email" type="email" required autocomplete="email"></div>
@@ -275,8 +274,14 @@ footer p{margin:0}
   var form=document.getElementById('contact-form'),note=document.getElementById('note');
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var body=new URLSearchParams(new FormData(form)).toString();
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+    var url=settings&&settings.contact_form_url;
+    if(!url){
+      note.textContent='The contact form is not connected yet. Please email keenourbex@gmail.com instead.';note.hidden=false;return;
+    }
+    var data={};
+    new FormData(form).forEach(function(v,k){data[k]=v;});
+    data._subject='New message from the Keeno Urbex website';
+    fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){
         if(!r.ok)throw new Error('failed');
         form.reset();note.textContent='Thanks, your message was sent.';note.hidden=false;

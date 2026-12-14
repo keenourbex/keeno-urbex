@@ -1,16 +1,16 @@
-# Admin settings. Change the repo line to YOUR GitHub username/repository name.
+# Admin settings.
 backend:
   name: github
   repo: keenourbex/keeno-urbex
   branch: main
-  base_url: https://api.netlify.com
-  auth_endpoint: auth
+  base_url: https://keeno-urbex.pages.dev
+  auth_endpoint: api/auth
 
 media_folder: site/uploads
 public_folder: /uploads
 publish_mode: simple
-site_url: https://keeno-urbex.netlify.app
-display_url: https://keeno-urbex.netlify.app
+site_url: https://keeno-urbex.pages.dev
+display_url: https://keeno-urbex.pages.dev
 
 collections:
   - name: posts
@@ -45,3 +45,4 @@ collections:
           - { label: Hero photo, name: hero_image, widget: image, required: false }
           - { label: About photo, name: about_image, widget: image, required: false }
           - { label: About text, name: about_text, widget: text }
+          - { label: Contact form web address (from Formspree), name: contact_form_url, widget: string, required: false }
