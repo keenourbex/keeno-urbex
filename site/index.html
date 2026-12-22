@@ -89,6 +89,12 @@ footer{border-top:1px solid var(--line);margin-top:40px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px}
 footer p{margin:0}
 
+.shots img,.article .body img{cursor:zoom-in}
+#lightbox{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:16px;border:0;background:rgba(0,0,0,.96);cursor:zoom-out}
+#lightbox[open]{display:flex;align-items:center;justify-content:center}
+#lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+#lightbox button{position:absolute;top:12px;right:12px;width:44px;height:44px;background:#000;color:var(--fg);border:1px solid var(--line);font-size:1.5rem;cursor:pointer}
+
 [data-view]{display:none}
 [data-view].on{display:block}
 
@@ -190,6 +196,8 @@ footer p{margin:0}
   </div>
 </footer>
 
+<dialog id="lightbox" aria-label="Full screen photo"><button type="button" aria-label="Close">&times;</button><img alt=""></dialog>
+
 <script>
 (function(){
   var posts=[], settings={};
@@ -229,7 +237,7 @@ footer p{margin:0}
     el.innerHTML='<a class="back" href="#gallery">&larr; GALLERY</a><h1>'+esc(p.title)+'</h1><p class="mono">keenourbex · '+esc(fmtDate(p.date))+' · '+mins(p)+'</p><div class="body">'+p.html+'</div><div class="shots"></div>';
     var shots=el.querySelector('.shots');
     p.photos.forEach(function(src,i){
-      var d=document.createElement('div');d.className='photo';fill(d,src,p.title+' photo '+(i+1));shots.appendChild(d);
+      var d=document.createElement('div');d.className='photo';fill(d,src,p.title+' photo '+(i+1));if(d.firstChild)d.firstChild.tabIndex=0;shots.appendChild(d);
     });
     document.title=p.title+' | Keeno Urbex';
   }
@@ -260,6 +268,17 @@ footer p{margin:0}
     else window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',route);
+
+  var box=document.getElementById('lightbox'),big=box.querySelector('img'),post=document.getElementById('post');
+  function zoom(e){
+    var img=e.target.closest('img');
+    if(!img||img.closest('a'))return;
+    big.src=img.currentSrc||img.src;big.alt=img.alt;box.showModal();
+  }
+  post.addEventListener('click',zoom);
+  post.addEventListener('keydown',function(e){if(e.key==='Enter'){zoom(e);e.preventDefault();}});
+  box.addEventListener('click',function(){box.close();});
+  window.addEventListener('hashchange',function(){box.close();});
 
   function load(url){return fetch(url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(url);return r.json();});}
   Promise.all([
